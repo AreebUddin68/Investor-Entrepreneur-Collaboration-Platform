@@ -1,0 +1,66 @@
+{
+  "info": {
+    "name": "Nexus Platform API",
+    "description": "Complete API collection for Nexus backend",
+    "version": "1.0.0"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{jwt_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"user@example.com\",\"password\":\"SecurePass123!\",\"name\":\"John Doe\",\"role\":\"investor\"}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"user@example.com\",\"password\":\"SecurePass123!\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Meetings",
+      "item": [
+        {
+          "name": "Schedule Meeting",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/meetings",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{jwt_token}}" }]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Investment Discussion\",\"description\":\"Discussion about funding\",\"startTime\":\"2025-12-30T10:00:00Z\",\"endTime\":\"2025-12-30T11:00:00Z\",\"participants\":[]}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
